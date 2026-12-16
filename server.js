@@ -25,7 +25,7 @@ app.use(cors({
 
 app.use(express.json())
 app.use('/api/contact', contactRoute)
-app.get('/', (req, res) => res.json({ status: 'Soraya Labs API running' }))
+app.get('/', (req, res) => res.json({ status: 'Webhuv API running' }))
 
 const PORT = process.env.PORT || 5000
 app.listen(PORT, () => {

@@ -18,7 +18,7 @@ function getMailer() {
   if (process.env.RESEND_API_KEY) {
     const resend = new Resend(process.env.RESEND_API_KEY)
     return {
-      from: process.env.RESEND_FROM || 'Soraya Labs Contact <onboarding@resend.dev>',
+      from: process.env.RESEND_FROM || 'Webhuv Contact <onboarding@resend.dev>',
       async send(message) {
         // Resend does not throw on failure; it returns { data, error }.
         const { error } = await resend.emails.send(message)
@@ -33,7 +33,7 @@ function getMailer() {
       auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASS },
     })
     return {
-      from: `Soraya Labs Contact <${process.env.EMAIL_USER}>`,
+      from: `Webhuv Contact <${process.env.EMAIL_USER}>`,
       async send(message) {
         await transporter.sendMail(message)
       },
@@ -46,7 +46,7 @@ function getMailer() {
 const notificationHtml = ({ name, email, phone, business }) => `
   <div style="font-family: 'Helvetica Neue', Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #0a0a0a; color: #ffffff; border-radius: 12px; overflow: hidden;">
     <div style="background: linear-gradient(135deg, #C9A227, #a07d1a); padding: 32px; text-align: center;">
-      <h1 style="margin: 0; font-size: 28px; letter-spacing: 4px; color: #000;">SORAYA LABS</h1>
+      <h1 style="margin: 0; font-size: 28px; letter-spacing: 4px; color: #000;">WEBHUV</h1>
       <p style="margin: 8px 0 0; color: #000; font-size: 13px; letter-spacing: 2px; text-transform: uppercase;">New Appointment Request</p>
     </div>
     <div style="padding: 40px 32px;">
@@ -70,7 +70,7 @@ const notificationHtml = ({ name, email, phone, business }) => `
       </table>
     </div>
     <div style="background: #111; padding: 20px 32px; text-align: center; border-top: 1px solid #1f1f1f;">
-      <p style="margin: 0; color: #555; font-size: 12px; letter-spacing: 1px;">© 2026 Soraya Labs — Canada</p>
+      <p style="margin: 0; color: #555; font-size: 12px; letter-spacing: 1px;">© 2026 Webhuv — Canada</p>
     </div>
   </div>
 `
@@ -78,7 +78,7 @@ const notificationHtml = ({ name, email, phone, business }) => `
 const autoReplyHtml = ({ name }) => `
   <div style="font-family: 'Helvetica Neue', Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #0a0a0a; color: #ffffff; border-radius: 12px; overflow: hidden;">
     <div style="background: linear-gradient(135deg, #C9A227, #a07d1a); padding: 32px; text-align: center;">
-      <h1 style="margin: 0; font-size: 28px; letter-spacing: 4px; color: #000;">SORAYA LABS</h1>
+      <h1 style="margin: 0; font-size: 28px; letter-spacing: 4px; color: #000;">WEBHUV</h1>
       <p style="margin: 8px 0 0; color: #000; font-size: 13px; letter-spacing: 2px; text-transform: uppercase;">Thank You</p>
     </div>
     <div style="padding: 40px 32px;">
@@ -91,7 +91,7 @@ const autoReplyHtml = ({ name }) => `
       </p>
     </div>
     <div style="background: #111; padding: 20px 32px; text-align: center; border-top: 1px solid #1f1f1f;">
-      <p style="margin: 0; color: #555; font-size: 12px;">© 2026 Soraya Labs — Canada</p>
+      <p style="margin: 0; color: #555; font-size: 12px;">© 2026 Webhuv — Canada</p>
     </div>
   </div>
 `
@@ -139,7 +139,7 @@ router.post('/', async (req, res) => {
     await mailer.send({
       from: mailer.from,
       to: visitorEmail,
-      subject: 'Thank you for contacting Soraya Labs',
+      subject: 'Thank you for contacting Webhuv',
       html: autoReplyHtml(safe),
     })
   } catch (autoReplyErr) {
