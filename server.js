@@ -13,6 +13,8 @@ app.use(cors({
       'http://localhost:5175',
       'https://sorayalabs.com',
       'https://www.sorayalabs.com',
+      'https://webhuv.com',
+      'https://www.webhuv.com',
     ]
     if (!origin || allowed.includes(origin) || origin.endsWith('.vercel.app')) {
       callback(null, true)
